@@ -89,6 +89,24 @@
       border: 1px solid #bfdbfe;
       margin-top: 8px;
     }
+    .score-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 14px 12px;
+      margin: 10px 0 14px;
+    }
+    .score-fraction {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .score-message {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
     .rest-box {
       text-align: center;
       padding: 24px 14px;
@@ -211,7 +229,11 @@
 
       <!-- 5問ごとの区切り画面 -->
       <div id="checkpointArea" class="checkpoint-box hidden">
-        <h2 id="checkpointTitle" style="font-size:1.15rem; margin-bottom:6px;">5問おつかれさまでした！</h2>
+        <h2 id="checkpointTitle" style="font-size:1.15rem; margin-bottom:4px;">5問おつかれさまでした！</h2>
+        <div class="score-box">
+          <div class="score-fraction" id="checkpointScore">0 / 5問正解</div>
+          <div class="score-message" id="checkpointMessage"></div>
+        </div>
         <p class="small" id="checkpointDesc" style="margin:0 0 14px;">次の行動を選んでください。</p>
         <div class="col">
           <button id="cpNextBtn" class="primary block" type="button">次に進みますか。</button>
@@ -267,6 +289,7 @@
     let cachedEnVoice = null;
 
     let chunkItems = [];
+    let chunkResults = {}; // { [id]: "ok" | "ng" } 今回の5問セット内での結果
     let isReviewMode = false;
     let reviewQueue = [];
     let reviewIndex = 0;
@@ -301,6 +324,8 @@
       markNgBtn: document.getElementById("markNgBtn"),
       checkpointArea: document.getElementById("checkpointArea"),
       checkpointTitle: document.getElementById("checkpointTitle"),
+      checkpointScore: document.getElementById("checkpointScore"),
+      checkpointMessage: document.getElementById("checkpointMessage"),
       checkpointDesc: document.getElementById("checkpointDesc"),
       cpNextBtn: document.getElementById("cpNextBtn"),
       cpReviewBtn: document.getElementById("cpReviewBtn"),
@@ -512,6 +537,24 @@
       els.restArea.classList.toggle("hidden", viewName !== "rest");
     }
 
+    function getEncouragementMessage(correctCount, totalCount) {
+      if (totalCount === 0) return "おつかれさまでした！";
+      if (correctCount === totalCount) {
+        return "すごい！パーフェクト！";
+      }
+      const ratio = correctCount / totalCount;
+      if (ratio >= 0.8) {
+        return "あと少し！とってもいい調子です！";
+      }
+      if (ratio >= 0.5) {
+        return "いい感じ！あと少しでパーフェクト！";
+      }
+      if (correctCount >= 1) {
+        return "ナイスチャレンジ！復習すればバッチリです！";
+      }
+      return "大丈夫！ここから覚えられるので伸びしろバツグンです！";
+    }
+
     function startQuiz() {
       const selectedGroup = els.groupSelect.value;
       const mode = els.modeSelect.value;
@@ -533,6 +576,7 @@
       currentIndex = 0;
       isReviewMode = false;
       chunkItems = [];
+      chunkResults = {};
       showQuestion();
     }
 
@@ -571,9 +615,16 @@
       resumeFromIndex = nextMainIndex;
       const hasMore = nextMainIndex < queue.length;
 
+      const targetItems = isReviewMode ? reviewQueue : chunkItems;
+      const totalCount = targetItems.length;
+      const correctCount = targetItems.filter(item => chunkResults[item.id] === "ok").length;
+
       els.checkpointTitle.textContent = isReviewMode
-        ? `復習（${reviewQueue.length}問）おつかれさまでした！`
+        ? `復習（${totalCount}問）おつかれさまでした！`
         : `${nextMainIndex}問まで完了しました！`;
+
+      els.checkpointScore.textContent = `${correctCount} / ${totalCount}問正解`;
+      els.checkpointMessage.textContent = getEncouragementMessage(correctCount, totalCount);
 
       els.checkpointDesc.textContent = hasMore
         ? `残り ${queue.length - nextMainIndex} 問です。どうしますか？`
@@ -625,6 +676,7 @@
         prev.lastResult = "ng";
       }
       history[currentItem.id] = prev;
+      chunkResults[currentItem.id] = result;
       saveHistory();
       renderSummary();
     }
@@ -804,6 +856,7 @@
     els.cpNextBtn.addEventListener("click", () => {
       isReviewMode = false;
       currentIndex = resumeFromIndex;
+      chunkResults = {};
       showQuestion();
     });
 
@@ -812,6 +865,7 @@
       isReviewMode = true;
       reviewQueue = [...chunkItems];
       reviewIndex = 0;
+      chunkResults = {};
       showQuestion();
     });
 
@@ -823,6 +877,7 @@
     els.resumeBtn.addEventListener("click", () => {
       isReviewMode = false;
       currentIndex = resumeFromIndex;
+      chunkResults = {};
       showQuestion();
     });
 
