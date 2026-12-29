@@ -1,0 +1,301 @@
+source_no	kind	english	meaning	group
+1	word	buy	買う	A
+2	word	get	手にいれる、着く	A
+3	word	come	来る	A
+4	word	take	取る、乗る、持っていく	A
+5	word	visit	訪問する、訪れる	A
+6	word	look	見る、見える	A
+7	word	meet	会う	A
+8	word	talk	話す	A
+9	word	stay	とどまる、泊まる	A
+10	word	clean	きれいにする、そうじする	A
+11	word	work	働く、勉強する	A
+12	word	need	必要とする	A
+13	word	call	呼ぶ、電話する	A
+14	word	ask	たずねる、質問する	A
+15	word	write	書く、手紙を書く	A
+16	word	swim	泳ぐ	A
+17	word	enjoy	楽しむ	A
+18	word	know	知っている	A
+19	word	show	見せる、展示する	A
+20	word	find	見つける、気づく	A
+21	word	learn	学ぶ、習う	A
+22	word	wash	洗う	A
+23	word	sing	歌う	A
+24	word	love	愛する	A
+25	word	put	置く	A
+26	word	leave	去る、出発する	A
+27	word	bring	持ってくる	A
+28	word	give	与える	A
+29	word	wait	待つ	A
+30	word	think	思う	A
+31	word	answer	答える	B
+32	word	say	言う、話す	B
+33	word	speak	話す、演説する	B
+34	word	teach	教える	B
+35	word	wear	着ている	B
+36	word	hear	聞こえる	B
+37	word	tell	話す、言う	B
+38	word	stop	止める、やめる	B
+39	word	become	なる	B
+40	word	try	ためす、試みる	B
+41	word	send	送る	B
+42	word	sleep	眠る	B
+43	word	hope	望む	B
+44	word	worry	心配する、心配する	B
+45	word	catch	つかまえる	B
+46	word	fall	落ちる、ころぶ	B
+47	word	check	チェックする	B
+48	word	forget	わすれる	B
+49	word	join	加わる、参加する	B
+50	word	remember	思い出す、覚えている	B
+51	word	change	変わる、変える	B
+52	word	move	動かす、引っ越す	B
+53	word	plant	植える	B
+54	word	hurry	急がせる、急ぐ	B
+55	word	win	勝つ	B
+56	word	turn	まわす、向きを変える	B
+57	word	begin	始める、始まる	B
+58	word	carry	運ぶ、持ち歩く	B
+59	word	feel	感じる、思う	B
+60	word	keep	保つ、持ち続ける	B
+61	word	understand	理解する	C
+62	word	late	遅い、遅れた	C
+63	word	favorite	大好きな、お気に入りの	C
+64	word	sure	確信して	C
+65	word	sorry	すまないと思って	C
+66	word	ready	用意ができて	C
+67	word	right	正しい、正確な、右の	C
+68	word	great	偉大な、すばらしい	C
+69	word	busy	忙しい、にぎやかな	C
+70	word	fine	すばらしい、晴れた、健康で	C
+71	word	hungry	空腹の	C
+72	word	early	早い、初期の	C
+73	word	free	自由な、ひまな、無料の	C
+74	word	welcome	歓迎する、いらっしゃいませ、ようこそ	C
+75	word	dear	親愛なる	C
+76	word	special	特別の	C
+77	word	tired	疲れた、あきた	C
+78	word	difficult	難しい	C
+79	word	only	ただ1つの	C
+80	word	sick	病気の、病気で	C
+81	word	different	ちがった、異なる	C
+82	word	famous	有名な	C
+83	word	beautiful	美しい、きれいな	C
+84	word	close	ごく近い、親密な	C
+85	word	cloudy	くもった	C
+86	word	cute	かわいい	C
+87	word	little	小さい、少しの	C
+88	word	small	小さい	C
+89	word	interesting	おもしろい、興味のある	C
+90	word	rainy	雨の	C
+91	word	sad	悲しい	D
+92	word	short	短い、背の低い	D
+93	word	bad	悪い、くさった、へたな	D
+94	word	hard	難しい、かたい、熱心な	D
+95	word	junior	年下の	D
+96	word	warm	暖かい	D
+97	word	popular	人気のある、流行の	D
+98	word	fast	速い、進んでいる	D
+99	word	large	大きい、多数の	D
+100	word	wonderful	すばらしい、すてきな	D
+101	word	other	他の、それ以外の	D
+102	word	snowy	雪の降る	D
+103	word	useful	役に立つ、有益な	D
+104	word	delicious	非常においしい	D
+105	word	exciting	興奮させる	D
+106	word	own	自分自身の	D
+107	word	quiet	静かな	D
+108	word	sleepy	眠い、眠そうな	D
+109	word	each	それぞれの、各自の	D
+110	word	excited	興奮した	D
+111	word	both	両方の	D
+112	word	dark	暗い、黒っぽい	D
+113	word	far	遠い	D
+114	word	interested	興味を持った	D
+115	word	strange	奇妙な、見知らぬ	D
+116	word	such	そのような、こんな	D
+117	word	so	それほど、とても、そのように	D
+118	word	really	本当に	D
+119	word	near	近くに	D
+120	word	often	しばしば、たびたび	D
+121	word	back	後ろに	E
+122	word	well	上手に、十分に	E
+123	word	ago	前に	E
+124	word	together	いっしょに	E
+125	word	soon	まもなく、すぐに	E
+126	word	usually	いつもは、ふつう	E
+127	word	just	ちょうど、ただ	E
+128	word	again	ふたたび、また	E
+129	word	once	1度、1回	E
+130	word	later	もっと遅く、あとで	E
+131	word	also	〜もまた	E
+132	word	sometimes	ときどき、ときには	E
+133	word	always	いつもも、常に	E
+134	word	away	離れて、あちらへ、留守で	E
+135	word	maybe	たぶん、もしかすると	E
+136	word	easily	かんたんに、たやすく	E
+137	word	off	離れて、去って、脱いで	E
+138	word	out	外へ、不在で	E
+139	word	enough	十分に	E
+140	word	still	まだ、今でも、なお	E
+141	word	yet	まだ〜でない、もう	E
+142	word	after	後で	E
+143	word	by	そばに、〜によって、〜までに	E
+144	word	before	前に	E
+145	word	around	〜のまわりを、あちこちに	E
+146	word	across	〜を横切って	E
+147	word	among	〜の間に	E
+148	word	until	〜まで	E
+149	word	because	〜だから、〜なので	E
+150	word	or	〜か〜、あるいは	E
+151	word	will	〜するつもりだろう	F
+152	word	may	〜してもよい、〜かもしれない	F
+153	word	should	〜すべきである	F
+154	word	could	〜できた	F
+155	word	must	〜しなければならない、〜にちがいない	F
+156	word	shall	〜しましょうか	F
+157	word	anything	何か、あるもの、何ものも	F
+158	word	everyone	みんな、だれでも	F
+159	word	another	もう1つの、別のもの	F
+160	word	something	何か、あるもの、何かも	F
+161	word	everything	みんな、何もかも	F
+162	word	much	たくさんの、たいへん	F
+163	word	best	最もよい	F
+164	word	more	もっと多い、もっと	F
+165	word	better	よりよい、よくなって	F
+166	word	than	〜よりも	F
+167	word	most	最も多い	F
+168	word	draw	（線を）引く、（絵を）かく	F
+169	word	arrive	着く、到着する	F
+170	word	ride	乗る	F
+171	word	cut	切る	F
+172	word	invite	招待する	F
+173	word	sell	売る	F
+174	word	wake	目が覚める、起こす	F
+175	word	drop	落ちる	F
+176	word	record	記録する	F
+177	word	full	いっぱいの、満腹の	F
+178	word	wrong	悪い、間違った	F
+179	word	easy	やさしい、簡単な	F
+180	word	heavy	重い、大量の	F
+181	word	same	同じ	G
+182	word	angry	怒った、腹を立てた	G
+183	word	dirty	汚い、汚れた	G
+184	word	rich	金持ちの、豊かな	G
+185	word	slow	遅い、ゆっくりと	G
+186	word	social	社会の、社交的な	G
+187	word	windy	風の吹く、風の強い	G
+188	word	expensive	高価な	G
+189	word	low	低い	G
+190	word	lucky	運のよい、幸福な	G
+191	word	quick	速い、すばやい	G
+192	word	safe	安全な、無事な	G
+193	word	simple	単純な、簡単な	G
+194	word	strong	強い	G
+195	word	sweet	甘い、快い	G
+196	word	usual	いつもの、ふつうの	G
+197	word	tonight	今夜は	G
+198	word	o'clock	〜時	G
+199	word	twice	2度、2回、2倍	G
+200	word	outside	外に、外側に	G
+201	word	someday	いつか、そのうちに	G
+202	word	slowly	遅く、ゆっくりと	G
+203	word	sometime	いつか、そのうち	G
+204	word	already	すでに、もう	G
+205	word	would	だろう、〜してくれませんか	G
+206	word	herself	彼女自身を	G
+207	word	himself	彼自身を	G
+208	word	kilometer	キロメートル	G
+209	word	gram	グラム	G
+210	word	half	半分、2分の1	G
+211	idiom	want to do	〜したい	H
+212	idiom	like doing (to do)	〜するのが好きだ	H
+213	idiom	stay in (at)	〜にいる、滞在する	H
+214	idiom	leave A for B	Aを去ってBへ出かける	H
+215	idiom	have a good time	よい時を過ごす	H
+216	idiom	wait for	〜を待つ	H
+217	idiom	wake up	起きる	H
+218	idiom	get (back) home	家に帰る	H
+219	idiom	get up	起きる	H
+220	idiom	look for	〜を探す	H
+221	idiom	go on a trip	旅行に行く	H
+222	idiom	help A with B	AのBを手伝う	H
+223	idiom	arrive at (in)	〜に到着する	H
+224	idiom	have a cold	かぜをひく	H
+225	idiom	speak to	〜に話しかける	H
+226	idiom	enjoy doing	〜することを楽しむ	H
+227	idiom	get to	〜に着く	H
+228	idiom	listen to	〜を聞く	H
+229	idiom	look like	〜のように見える	H
+230	idiom	stop doing	〜することを止める	H
+231	idiom	take a picture	写真をとる	H
+232	idiom	come back (to 〜)	〜から帰る	H
+233	idiom	start doing (to do)	〜を始める	H
+234	idiom	stay with	〜のところに滞在する	H
+235	idiom	take a bath	風呂に入る	H
+236	idiom	walk to	歩いて〜に行く	H
+237	idiom	become friends	友達になる	H
+238	idiom	finish doing	〜することを終える	H
+239	idiom	hurry up	急ぐ	H
+240	idiom	say goodbye to	〜にさようならと言う	H
+241	idiom	say hello to	〜にようこそと言う	I
+242	idiom	take a shower	シャワーをあびる	I
+243	idiom	take a walk	散歩する	I
+244	idiom	give up	〜をあきらめる	I
+245	idiom	go around	〜のまわりを回る	I
+246	idiom	go back to	〜へ帰る	I
+247	idiom	have a hard time	つらい時を過ごす	I
+248	idiom	move to A (from B)	（Bから）Aに引っ越す	I
+249	idiom	play catch	キャッチボールをする	I
+250	idiom	sit down	座る	I
+251	idiom	worry about	〜を心配する	I
+252	idiom	write to	〜に手紙を書く	I
+253	idiom	ask 〜 for help	〜に助けを求める	I
+254	idiom	catch a cold	かぜをひく	I
+255	idiom	get into	〜の中に入る	I
+256	idiom	get off	〜から降りる	I
+257	idiom	get on	〜に乗る	I
+258	idiom	go for a drive	ドライブに行く	I
+259	idiom	have a good idea	よい考えがある	I
+260	idiom	hear about	〜について聞く	I
+261	idiom	look around	〜を探しまわる、周囲を見回す	I
+262	idiom	make friends with	〜と友達になる	I
+263	idiom	take a plane	飛行機に乗る	I
+264	idiom	write back	返事を書く	I
+265	idiom	be late for	〜に遅れる	I
+266	idiom	a lot of	たくさんの〜	I
+267	idiom	be good at	〜が得意だ	I
+268	idiom	a glass of	コップ一杯の	I
+269	idiom	be ready for	〜の用意ができている	I
+270	idiom	be sick in bed	病気で寝ている	I
+271	idiom	be glad to do	〜してうれしい	J
+272	idiom	be kind to	〜に親切だ	J
+273	idiom	in the future	将来	J
+274	idiom	all day (long)	1日中	J
+275	idiom	as 〜 as ...	〜と同じくらい…だ	J
+276	idiom	for a long time	長い間	J
+277	idiom	for example	たとえば	J
+278	idiom	from A to B	AからBへ	J
+279	idiom	right now	今すぐに	J
+280	idiom	at once	すぐに	J
+281	idiom	again and again	何度も何度も	J
+282	idiom	all over	〜中で	J
+283	idiom	at first	最初は	J
+284	idiom	both A and B	AもBも両方とも	J
+285	idiom	in front of	〜の前に	J
+286	idiom	in those days	当時は、あのころは	J
+287	idiom	more and more	ますます、だんだん	J
+288	idiom	once again	もう一度	J
+289	idiom	(on) the first day	初日に	J
+290	idiom	all (the) year round	一年中	J
+291	idiom	at last	ついに、とうとう、最後に	J
+292	idiom	at the same time	同時に	J
+293	idiom	at work	仕事中で、職場で	J
+294	idiom	by the way	ところで	J
+295	idiom	first of all	まず何よりも	J
+296	idiom	for a moment	少しの間、ほんの少し	J
+297	idiom	one day	ある日	J
+298	idiom	out of	〜から外へ	J
+299	idiom	some day	いつか	J
+300	idiom	the other day	先日、この間	J
