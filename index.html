@@ -13,6 +13,7 @@
       --primary: #2563eb;
       --ok: #16a34a;
       --ng: #dc2626;
+      --warn: #d97706;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; }
@@ -35,6 +36,7 @@
     h1 { font-size: 1.2rem; margin: 0 0 10px; }
     h2 { font-size: 1rem; margin: 0 0 8px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
     select, button, input[type="file"] {
       font-size: 0.95rem;
       padding: 10px 14px;
@@ -59,6 +61,8 @@
     }
     button.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
     button.ng { background: var(--ng); color: #fff; border-color: var(--ng); }
+    button.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+    button.block { width: 100%; padding: 13px 16px; font-size: 1rem; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     .meta { color: var(--muted); font-size: 0.88rem; margin-top: 8px; line-height: 1.5; }
     .word-box {
@@ -68,6 +72,22 @@
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
       margin: 12px 0;
+    }
+    .checkpoint-box {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      margin-top: 8px;
+    }
+    .rest-box {
+      text-align: center;
+      padding: 24px 14px;
+      border-radius: 12px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      margin-top: 8px;
     }
     .badges { display: flex; gap: 6px; align-items: center; }
     .badge {
@@ -99,6 +119,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
     .small { font-size: 0.82rem; color: var(--muted); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -125,6 +146,7 @@
       <div class="meta" id="statsText">集計: データ未読込</div>
     </div>
 
+    <!-- 出題カード -->
     <div class="card" id="quizCard">
       <div class="row" style="justify-content: space-between;">
         <div class="badges">
@@ -134,24 +156,45 @@
         <span class="small" id="progressText">0 / 0</span>
       </div>
 
-      <div class="word-box">
-        <div class="word" id="wordDisplay">ファイルを選択してください</div>
-        <button id="speakBtn" class="speak" type="button" disabled>🔊 もう一度聞く</button>
+      <!-- 通常出題エリア -->
+      <div id="questionArea">
+        <div class="word-box">
+          <div class="word" id="wordDisplay">ファイルを選択してください</div>
+          <button id="speakBtn" class="speak" type="button" disabled>🔊 もう一度聞く</button>
+        </div>
+
+        <div class="row">
+          <button id="micBtn" class="primary" type="button" disabled>🎤 和訳を音声回答</button>
+          <button id="revealBtn" type="button" disabled>答えを見る</button>
+          <button id="nextBtn" type="button" disabled>次の問題 →</button>
+        </div>
+
+        <div class="transcript" id="transcriptBox">認識結果: （まだ回答していません）</div>
+        <div class="meta" id="feedbackBox"></div>
+
+        <div class="row hidden" id="manualJudgeRow" style="margin-top:10px;">
+          <span class="small">認識がズレた場合:</span>
+          <button id="markOkBtn" class="ok" type="button">正解にする</button>
+          <button id="markNgBtn" class="ng" type="button">不正解にする</button>
+        </div>
       </div>
 
-      <div class="row">
-        <button id="micBtn" class="primary" type="button" disabled>🎤 和訳を音声回答</button>
-        <button id="revealBtn" type="button" disabled>答えを見る</button>
-        <button id="nextBtn" type="button" disabled>次の問題 →</button>
+      <!-- 5問ごとの区切り画面 -->
+      <div id="checkpointArea" class="checkpoint-box hidden">
+        <h2 id="checkpointTitle" style="font-size:1.15rem; margin-bottom:6px;">5問おつかれさまでした！</h2>
+        <p class="small" id="checkpointDesc" style="margin:0 0 14px;">次の行動を選んでください。</p>
+        <div class="col">
+          <button id="cpNextBtn" class="primary block" type="button">次に進みますか。</button>
+          <button id="cpReviewBtn" class="ok block" type="button">復習します。（今の5問をもう一度）</button>
+          <button id="cpRestBtn" class="warn block" type="button">休憩します。</button>
+        </div>
       </div>
 
-      <div class="transcript" id="transcriptBox">認識結果: （まだ回答していません）</div>
-      <div class="meta" id="feedbackBox"></div>
-
-      <div class="row" id="manualJudgeRow" style="display:none; margin-top:10px;">
-        <span class="small">認識がズレた場合:</span>
-        <button id="markOkBtn" class="ok" type="button">正解にする</button>
-        <button id="markNgBtn" class="ng" type="button">不正解にする</button>
+      <!-- 休憩画面 -->
+      <div id="restArea" class="rest-box hidden">
+        <h2 style="font-size:1.15rem; margin-bottom:6px;">☕ 休憩中</h2>
+        <p class="small" id="restDesc" style="margin:0 0 14px;">準備ができたら再開してください。</p>
+        <button id="resumeBtn" class="primary block" type="button">▶ 再開する</button>
       </div>
     </div>
 
@@ -177,14 +220,22 @@
   <script>
     const HISTORY_KEY = "vocab_voice_history_v2";
     const DATA_KEY = "vocab_voice_words_v2";
+    const CHUNK_SIZE = 5; // 5問ごとに区切り
 
-    let words = []; // { id, sourceNo, kind, english, meaning, candidates, group }
+    let words = [];
     let history = loadJSON(HISTORY_KEY, {});
     let queue = [];
     let currentIndex = 0;
     let currentItem = null;
     let recognition = null;
     let isListening = false;
+
+    // 5問区切り・復習用
+    let chunkItems = [];     // 直近の最大5問
+    let isReviewMode = false;
+    let reviewQueue = [];
+    let reviewIndex = 0;
+    let resumeFromIndex = 0; // 休憩や復習後に再開する本編インデックス
 
     const els = {
       tsvFile: document.getElementById("tsvFile"),
@@ -198,6 +249,7 @@
       currentGroupBadge: document.getElementById("currentGroupBadge"),
       currentNoBadge: document.getElementById("currentNoBadge"),
       progressText: document.getElementById("progressText"),
+      questionArea: document.getElementById("questionArea"),
       wordDisplay: document.getElementById("wordDisplay"),
       speakBtn: document.getElementById("speakBtn"),
       micBtn: document.getElementById("micBtn"),
@@ -208,6 +260,15 @@
       manualJudgeRow: document.getElementById("manualJudgeRow"),
       markOkBtn: document.getElementById("markOkBtn"),
       markNgBtn: document.getElementById("markNgBtn"),
+      checkpointArea: document.getElementById("checkpointArea"),
+      checkpointTitle: document.getElementById("checkpointTitle"),
+      checkpointDesc: document.getElementById("checkpointDesc"),
+      cpNextBtn: document.getElementById("cpNextBtn"),
+      cpReviewBtn: document.getElementById("cpReviewBtn"),
+      cpRestBtn: document.getElementById("cpRestBtn"),
+      restArea: document.getElementById("restArea"),
+      restDesc: document.getElementById("restDesc"),
+      resumeBtn: document.getElementById("resumeBtn"),
       summaryBody: document.getElementById("summaryBody"),
     };
 
@@ -224,10 +285,6 @@
       localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
     }
 
-    function saveWords() {
-      localStorage.setItem(DATA_KEY, JSON.stringify(words));
-    }
-
     function normalizeJa(text) {
       return (text || "")
         .toLowerCase()
@@ -240,7 +297,6 @@
       return str.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
     }
 
-    // source_no, kind, english, meaning, group の5列TSVをパース
     function parseTSV(tsvText) {
       const lines = tsvText
         .replace(/^\uFEFF/, "")
@@ -279,7 +335,6 @@
         const group = (cols[idxGroup] || "A").trim();
         if (!english || !meaning) return;
 
-        // meaning内の「、」や「,」で分割してどれか1つ言えば正解候補にする
         const candidates = meaning
           .split(/[、,／/|｜]/)
           .map(s => s.trim())
@@ -378,6 +433,12 @@
       return a;
     }
 
+    function showView(viewName) {
+      els.questionArea.classList.toggle("hidden", viewName !== "question");
+      els.checkpointArea.classList.toggle("hidden", viewName !== "checkpoint");
+      els.restArea.classList.toggle("hidden", viewName !== "rest");
+    }
+
     function startQuiz() {
       const selectedGroup = els.groupSelect.value;
       const mode = els.modeSelect.value;
@@ -397,16 +458,27 @@
 
       queue = els.shuffleCheck.checked ? shuffleArray(pool) : pool;
       currentIndex = 0;
+      isReviewMode = false;
+      chunkItems = [];
       showQuestion();
     }
 
     function showQuestion() {
-      currentItem = queue[currentIndex];
-      els.currentGroupBadge.textContent = `グループ ${currentItem.group}`;
-      els.currentNoBadge.textContent = `No. ${currentItem.sourceNo}`;
-      els.progressText.textContent = `${currentIndex + 1} / ${queue.length}`;
-      els.wordDisplay.textContent = currentItem.english;
+      showView("question");
 
+      if (isReviewMode) {
+        currentItem = reviewQueue[reviewIndex];
+        els.currentGroupBadge.textContent = `復習中（グループ ${currentItem.group}）`;
+        els.currentNoBadge.textContent = `No. ${currentItem.sourceNo}`;
+        els.progressText.textContent = `復習 ${reviewIndex + 1} / ${reviewQueue.length}`;
+      } else {
+        currentItem = queue[currentIndex];
+        els.currentGroupBadge.textContent = `グループ ${currentItem.group}`;
+        els.currentNoBadge.textContent = `No. ${currentItem.sourceNo}`;
+        els.progressText.textContent = `${currentIndex + 1} / ${queue.length}`;
+      }
+
+      els.wordDisplay.textContent = currentItem.english;
       els.speakBtn.disabled = false;
       els.micBtn.disabled = false;
       els.revealBtn.disabled = false;
@@ -414,9 +486,27 @@
 
       els.transcriptBox.textContent = "認識結果: マイクボタンを押して日本語訳を話してください";
       els.feedbackBox.textContent = "";
-      els.manualJudgeRow.style.display = "none";
+      els.manualJudgeRow.classList.add("hidden");
 
       speakEnglish(currentItem.english);
+    }
+
+    function showCheckpoint(nextMainIndex) {
+      resumeFromIndex = nextMainIndex;
+      const hasMore = nextMainIndex < queue.length;
+
+      els.checkpointTitle.textContent = isReviewMode
+        ? `復習（${reviewQueue.length}問）おつかれさまでした！`
+        : `${nextMainIndex}問まで完了しました！`;
+
+      els.checkpointDesc.textContent = hasMore
+        ? `残り ${queue.length - nextMainIndex} 問です。どうしますか？`
+        : "全問おつかれさまでした！";
+
+      els.cpNextBtn.classList.toggle("hidden", !hasMore);
+      els.cpRestBtn.classList.toggle("hidden", !hasMore);
+      els.cpReviewBtn.textContent = `復習します。（今の${chunkItems.length}問をもう一度）`;
+      showView("checkpoint");
     }
 
     function speakEnglish(text) {
@@ -459,7 +549,7 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         alert("このブラウザは音声認識に未対応です。AndroidはChrome、iPadはSafariをお使いください。");
-        els.manualJudgeRow.style.display = "flex";
+        els.manualJudgeRow.classList.remove("hidden");
         return;
       }
 
@@ -484,17 +574,17 @@
         if (alts.some(judgeAnswer)) {
           recordResult("ok");
           els.feedbackBox.innerHTML = `<span class="status-ok">○ 正解！</span> 意味: ${currentItem.meaning}`;
-          els.manualJudgeRow.style.display = "none";
+          els.manualJudgeRow.classList.add("hidden");
         } else {
           recordResult("ng");
           els.feedbackBox.innerHTML = `<span class="status-ng">× 要復習</span> 正解: <strong>${currentItem.meaning}</strong>`;
-          els.manualJudgeRow.style.display = "flex";
+          els.manualJudgeRow.classList.remove("hidden");
         }
       };
 
       recognition.onerror = (event) => {
         els.feedbackBox.innerHTML = `<span class="status-ng">音声認識エラー: ${event.error}</span> 手動判定ボタンも使えます。`;
-        els.manualJudgeRow.style.display = "flex";
+        els.manualJudgeRow.classList.remove("hidden");
       };
 
       recognition.onend = () => {
@@ -515,10 +605,8 @@
         alert("TSVを読み込めませんでした。source_no, kind, english, meaning, group の形式か確認してください。");
         return;
       }
-      saveWords();
-      applyWords(parsed, file.name);
-      // 読み込み後に保存
       localStorage.setItem(DATA_KEY, JSON.stringify(parsed));
+      applyWords(parsed, file.name);
     });
 
     els.resetHistoryBtn.addEventListener("click", () => {
@@ -534,7 +622,7 @@
     els.revealBtn.addEventListener("click", () => {
       if (!currentItem) return;
       els.feedbackBox.innerHTML = `正解: <strong>${currentItem.meaning}</strong>`;
-      els.manualJudgeRow.style.display = "flex";
+      els.manualJudgeRow.classList.remove("hidden");
     });
     els.markOkBtn.addEventListener("click", () => {
       recordResult("ok");
@@ -544,18 +632,57 @@
       recordResult("ng");
       els.feedbackBox.innerHTML = `<span class="status-ng">× 不正解として記録しました</span>`;
     });
+
+    // 次の問題へ（5問ごとに区切り画面を表示）
     els.nextBtn.addEventListener("click", () => {
-      if (currentIndex + 1 < queue.length) {
-        currentIndex += 1;
-        showQuestion();
-      } else {
-        els.wordDisplay.textContent = "セット完了！";
-        els.feedbackBox.innerHTML = `<span class="status-ok">お疲れさまでした。</span>`;
-        els.speakBtn.disabled = true;
-        els.micBtn.disabled = true;
-        els.revealBtn.disabled = true;
-        els.nextBtn.disabled = true;
+      if (isReviewMode) {
+        if (reviewIndex + 1 < reviewQueue.length) {
+          reviewIndex += 1;
+          showQuestion();
+        } else {
+          showCheckpoint(resumeFromIndex);
+        }
+        return;
       }
+
+      const nextIdx = currentIndex + 1;
+      const isChunkEnd = nextIdx % CHUNK_SIZE === 0;
+      const isAllDone = nextIdx >= queue.length;
+
+      if (isChunkEnd || isAllDone) {
+        const start = Math.floor(currentIndex / CHUNK_SIZE) * CHUNK_SIZE;
+        chunkItems = queue.slice(start, nextIdx);
+        showCheckpoint(nextIdx);
+      } else {
+        currentIndex = nextIdx;
+        showQuestion();
+      }
+    });
+
+    // 区切り画面のボタン
+    els.cpNextBtn.addEventListener("click", () => {
+      isReviewMode = false;
+      currentIndex = resumeFromIndex;
+      showQuestion();
+    });
+
+    els.cpReviewBtn.addEventListener("click", () => {
+      if (chunkItems.length === 0) return;
+      isReviewMode = true;
+      reviewQueue = [...chunkItems];
+      reviewIndex = 0;
+      showQuestion();
+    });
+
+    els.cpRestBtn.addEventListener("click", () => {
+      els.restDesc.textContent = `${resumeFromIndex}問まで完了しています（残り ${queue.length - resumeFromIndex} 問）。準備ができたら再開してください。`;
+      showView("rest");
+    });
+
+    els.resumeBtn.addEventListener("click", () => {
+      isReviewMode = false;
+      currentIndex = resumeFromIndex;
+      showQuestion();
     });
 
     // 前回読み込んだTSVデータを自動復元
