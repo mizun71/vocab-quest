@@ -137,7 +137,8 @@
       <h1>英単語 音声回答アプリ</h1>
       <div class="row">
         <!-- accept属性を外して、Android端末差による.tsvグレーアウトを防止 -->
-        <input type="file" id="tsvFile" />
+        <input type="file" id="tsvFile" accept=".tsv,.txt,text/plain,text/tab-separated-values" />
+        
         <button id="resetHistoryBtn" type="button">履歴リセット</button>
       </div>
       <div class="meta" id="loadStatus">TSV / TXTファイル（source_no / kind / english / meaning / group）を選択してください。</div>
